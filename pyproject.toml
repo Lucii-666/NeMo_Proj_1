@@ -1,0 +1,11 @@
+[project]
+name = "nemo-proj-1"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "huggingface-hub>=1.4.1",
+    "nemo-microservices>=1.5.0",
+    "notebook>=7.5.3",
+    "openpyxl>=3.1.5",
+]
