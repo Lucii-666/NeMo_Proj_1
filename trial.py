@@ -1,4 +1,3 @@
-from anyio import sleep
 from nemo_microservices.data_designer.essentials import (
     CategorySamplerParams,
     DataDesignerConfigBuilder,
@@ -176,27 +175,48 @@ config_builder.add_column(
     )
 )
 
+# import pandas as pd
+#
+# all_rows = []
+#
+# for i in range(1, 100):
+#     print(i, "\n")
+#     preview = data_designer_client.preview(config_builder, num_records=1)
+#     preview.display_sample_record()
+#
+#
+#     df = preview.dataset.copy()
+#     df["batch_id"] = i
+#     all_rows.append(df)
+#     if(i%10==0):
+#         sleep(1000)
+#
+#
+# final_df = pd.concat(all_rows, ignore_index=True)
+#
+#
+# output_file = "product_reviews_dataset.xlsx"
+# final_df.to_excel(output_file, index=False)
+#
+# print(f"Data successfully written to {output_file}")
+
+
+import time
 import pandas as pd
 
 all_rows = []
 
-for i in range(1, 100):
-    print(i, "\n")
-    preview = data_designer_client.preview(config_builder, num_records=1)
+for i in range(20):  # 5 batches of 20
+    print("Batch:", i+1)
+
+    preview = data_designer_client.preview(config_builder, num_records=20)
     preview.display_sample_record()
-
-
     df = preview.dataset.copy()
-    df["batch_id"] = i
+    df["batch_id"] = i+1
     all_rows.append(df)
-    if(i%10==0):
-        sleep(1000)
 
+    time.sleep(5)
 
 final_df = pd.concat(all_rows, ignore_index=True)
+final_df.to_excel("product_reviews_dataset.xlsx", index=False)
 
-
-output_file = "product_reviews_dataset.xlsx"
-final_df.to_excel(output_file, index=False)
-
-print(f"Data successfully written to {output_file}")
